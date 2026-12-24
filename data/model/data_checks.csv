@@ -1,0 +1,57 @@
+month,check,result,detail
+2026-05,All 38 rows present,PASS,38 rows
+2026-05,"States add to published total, last year",PASS,Difference -1 crore
+2026-05,"States add to published total, this year",PASS,Difference -1 crore
+2026-05,Published growth rates recompute,PASS,38 of 38 agree
+2026-05,CGST + SGST + IGST = gross domestic,PASS,Differences +1 and +0 crore
+2026-05,Domestic + imports = total gross,PASS,Differences +0 and +0 crore
+2026-05,Gross - refunds = net,PASS,Differences +0 and -1 crore
+2026-05,State table total = national domestic total,PASS,"138,102 and 134,530"
+2026-06,All 38 rows present,PASS,38 rows
+2026-06,"States add to published total, last year",PASS,Difference +3 crore
+2026-06,"States add to published total, this year",PASS,Difference -2 crore
+2026-06,Published growth rates recompute,PASS,38 of 38 agree
+2026-06,CGST + SGST + IGST = gross domestic,PASS,Differences +0 and +0 crore
+2026-06,Domestic + imports = total gross,PASS,Differences +1 and +0 crore
+2026-06,Gross - refunds = net,PASS,Differences +0 and -1 crore
+2026-06,State table total = national domestic total,PASS,"126,506 and 134,774"
+2026-07,All 38 rows present,PASS,38 rows
+2026-07,"States add to published total, last year",PASS,Difference +0 crore
+2026-07,"States add to published total, this year",PASS,Difference +1 crore
+2026-07,Published growth rates recompute,PASS,38 of 38 agree
+2026-07,CGST + SGST + IGST = gross domestic,PASS,Differences +0 and +0 crore
+2026-07,Domestic + imports = total gross,PASS,Differences +0 and +1 crore
+2026-07,Gross - refunds = net,PASS,Differences +0 and +0 crore
+2026-07,State table total = national domestic total,PASS,"131,439 and 144,695"
+2026-08,All 38 rows present,PASS,38 rows
+2026-08,"States add to published total, last year",PASS,Difference -2 crore
+2026-08,"States add to published total, this year",PASS,Difference +1 crore
+2026-08,Published growth rates recompute,PASS,38 of 38 agree
+2026-08,CGST + SGST + IGST = gross domestic,PASS,Differences -1 and +0 crore
+2026-08,Domestic + imports = total gross,PASS,Differences +0 and +0 crore
+2026-08,Gross - refunds = net,PASS,Differences +0 and +1 crore
+2026-08,State table total = national domestic total,PASS,"125,570 and 137,249"
+2026-09,All 38 rows present,PASS,38 rows
+2026-09,"States add to published total, last year",PASS,Difference +0 crore
+2026-09,"States add to published total, this year",PASS,Difference -2 crore
+2026-09,Published growth rates recompute,PASS,38 of 38 agree
+2026-09,CGST + SGST + IGST = gross domestic,PASS,Differences +0 and +0 crore
+2026-09,Domestic + imports = total gross,PASS,Differences +0 and +0 crore
+2026-09,Gross - refunds = net,PASS,Differences +0 and +0 crore
+2026-09,State table total = national domestic total,PASS,"125,334 and 137,996"
+2026-10,All 38 rows present,PASS,38 rows
+2026-10,"States add to published total, last year",PASS,Difference +1 crore
+2026-10,"States add to published total, this year",PASS,Difference +0 crore
+2026-10,Published growth rates recompute,PASS,38 of 38 agree
+2026-10,CGST + SGST + IGST = gross domestic,PASS,Differences +0 and +0 crore
+2026-10,Domestic + imports = total gross,PASS,Differences -1 and +0 crore
+2026-10,Gross - refunds = net,PASS,Differences +0 and +0 crore
+2026-10,State table total = national domestic total,PASS,"137,328 and 159,044"
+2026-11,All 38 rows present,PASS,38 rows
+2026-11,"States add to published total, last year",PASS,Difference +0 crore
+2026-11,"States add to published total, this year",PASS,Difference +2 crore
+2026-11,Published growth rates recompute,PASS,38 of 38 agree
+2026-11,CGST + SGST + IGST = gross domestic,PASS,Differences -1 and +1 crore
+2026-11,Domestic + imports = total gross,PASS,Differences +0 and -1 crore
+2026-11,Gross - refunds = net,PASS,Differences +1 and +1 crore
+2026-11,State table total = national domestic total,PASS,"124,300 and 151,850"

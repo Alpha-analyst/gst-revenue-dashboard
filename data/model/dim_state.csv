@@ -1,0 +1,39 @@
+state_code,state,type,region
+01,Jammu and Kashmir,Union Territory,North
+02,Himachal Pradesh,State,North
+03,Punjab,State,North
+04,Chandigarh,Union Territory,North
+05,Uttarakhand,State,North
+06,Haryana,State,North
+07,Delhi,Union Territory,North
+08,Rajasthan,State,North
+09,Uttar Pradesh,State,North
+10,Bihar,State,East
+11,Sikkim,State,North East
+12,Arunachal Pradesh,State,North East
+13,Nagaland,State,North East
+14,Manipur,State,North East
+15,Mizoram,State,North East
+16,Tripura,State,North East
+17,Meghalaya,State,North East
+18,Assam,State,North East
+19,West Bengal,State,East
+20,Jharkhand,State,East
+21,Odisha,State,East
+22,Chhattisgarh,State,Central
+23,Madhya Pradesh,State,Central
+24,Gujarat,State,West
+26,Dadra and Nagar Haveli and Daman & Diu,Union Territory,West
+27,Maharashtra,State,West
+29,Karnataka,State,South
+30,Goa,State,West
+31,Lakshadweep,Union Territory,South
+32,Kerala,State,South
+33,Tamil Nadu,State,South
+34,Puducherry,Union Territory,South
+35,Andaman and Nicobar Islands,Union Territory,South
+36,Telangana,State,South
+37,Andhra Pradesh,State,South
+38,Ladakh,Union Territory,North
+97,Other Territory,Other,Other
+99,Center Jurisdiction,Other,Other

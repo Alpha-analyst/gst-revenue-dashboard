@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>India GST Revenue Dashboard, FY 2026-27</title>
+<style>
+:root{color-scheme:light;--page:#f5f6f8;--card:#fff;--ink:#191919;--soft:#5c5f66;--line:#e2e4e8;--now:#257de0;--before:#a9aeb8;--up:#257de0;--down:#ec4647;--mid:#efefef;--pick:#eaf2fd}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#101113;--card:#191919;--ink:#efefef;--soft:#a5a8ae;--line:#33353a;--now:#338ced;--before:#6c7079;--up:#338ced;--down:#eb6263;--mid:#383838;--pick:#1d2b3d}}
+:root[data-theme=dark]{color-scheme:dark;--page:#101113;--card:#191919;--ink:#efefef;--soft:#a5a8ae;--line:#33353a;--now:#338ced;--before:#6c7079;--up:#338ced;--down:#eb6263;--mid:#383838;--pick:#1d2b3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px}h2{font-size:17px;margin:0 0 2px}
+p{margin:0}.soft{color:var(--soft);font-size:13.5px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 14px;align-items:end}
+label{font-size:13px;color:var(--soft);display:grid;gap:3px}
+select,button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-height:38px}
+button{cursor:pointer}button:hover,select:hover{border-color:var(--soft)}
+:focus-visible{outline:2px solid var(--now);outline-offset:2px}
+.push{margin-left:auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.kpi b{display:block;font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.full{margin-top:12px}
+svg{display:block;width:100%;height:auto;margin-top:10px}svg text{fill:var(--soft);font-size:12px}svg .v{fill:var(--ink);font-variant-numeric:tabular-nums}
+.hit{fill:transparent;cursor:pointer}.hit:hover{fill:var(--ink);fill-opacity:.05}
+.key{display:flex;gap:16px;font-size:13px;color:var(--soft);margin-top:8px}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.scroll{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{color:var(--soft);font-weight:600}th:first-child,td:first-child{text-align:left}
+.left td,.left th{text-align:left}
+.heat td{border:2px solid var(--card);text-align:center}.heat th{text-align:center}.heat td:first-child,.heat th:first-child{text-align:left}
+.name{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.name:focus-visible{outline:2px solid var(--now)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);padding:7px 10px;border-radius:6px;font-size:13px;max-width:260px;opacity:0;z-index:5}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.facts b{display:block;font-size:18px}
+details{margin-top:12px}summary{cursor:pointer}a{color:var(--now)}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.push{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="title"></h1>
+<p class="soft">India GST revenue, May to November 2026 against the same months of 2025. All amounts in ₹ crore. Provisional figures from the monthly GSTN reports. April is left out because its report has no state growth table. May 2025 included a one-time spectrum payment, which lowers May growth, mainly in Delhi.</p>
+<div class="bar">
+<label>Period<select id="month"></select></label>
+<label>Region<select id="region"></select></label>
+<label>State<select id="state"></select></label>
+<button id="reset">Reset</button>
+<button id="csv" class="push">Download this view (CSV)</button>
+<button id="theme">Dark or light</button>
+</div>
+<div class="kpis" id="kpis"></div><p class="soft" style="margin-top:8px">These five totals and the two charts below are always national. Region and state filter the rest of the page.</p>
+<div class="two">
+<section class="card"><h2>Gross collections by month</h2><p class="soft">Select a month to filter the page</p><div class="key"><span><i style="background:var(--now)"></i>2026</span><span><i style="background:var(--before)"></i>2025</span></div><div id="trend"></div></section>
+<section class="card"><h2 id="driveT"></h2><p class="soft">Change on last year, ₹ crore. Refunds are paid out, so a rise lowers net revenue.</p><div id="drive"></div></section>
+</div>
+<div class="two">
+<section class="card"><h2 id="rankT"></h2><p class="soft">Domestic GST, imports excluded. Select a state to open it.</p><div id="rank"></div></section>
+<section class="card"><h2 id="stT"></h2><p class="soft" id="stS"></p><div class="facts" id="stF"></div><div class="key"><span><i style="background:var(--now)"></i>2026</span><span><i style="background:var(--before)"></i>2025</span></div><div id="stC"></div><div class="scroll" id="stTab"></div></section>
+</div>
+<section class="card full"><h2>Growth by state and month</h2><p class="soft">Change on the same month of 2025, largest states first. Blue is growth, red is decline; colour is full at 40%.</p><div class="scroll" id="heat"></div></section>
+<section class="card full"><h2>Swings to ask about</h2><p class="soft">Growth or decline of 30% or more on a base of at least ₹200 crore. The reports don't give reasons, so each one is a question and not a finding.</p><div class="scroll" id="review"></div></section>
+<section class="card full"><h2 id="chkT"></h2><p class="soft">Published figures are rounded to a whole crore, so small differences are expected.</p>
+<details><summary>Show every check</summary><div class="scroll" id="checks"></div></details>
+<details><summary>Sources</summary><div id="src"></div></details></section>
+</div>
+<div id="tip" role="status"></div>
+<script>
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),M=D.months,MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mon=m=>MN[+m.slice(5)-1],nf=n=>Math.round(n).toLocaleString('en-IN'),sg=n=>(n>0?'+':n<0?'−':'')+nf(Math.abs(n));
+const pc=(c,p)=>{const g=100*(c/p-1);return(g>0.049?'+':g<-0.049?'−':'')+Math.abs(g).toFixed(1)+'%'};
+const S={m:'all',r:'all',s:'Maharashtra'};
+const idx=()=>S.m==='all'?M.map((_,i)=>i):[M.indexOf(S.m)];
+const sum=a=>idx().reduce((t,i)=>t+a[i],0);
+const period=()=>S.m==='all'?'May to November 2026':mon(S.m)+' 2026';
+const short=n=>n.replace('Dadra and Nagar Haveli and Daman & Diu','Dadra, Daman & Diu').replace('Andaman and Nicobar Islands','Andaman & Nicobar').replace('Center Jurisdiction','Centre jurisdiction');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+const rows=()=>D.states.filter(s=>S.r==='all'||s.region===S.r).map(s=>({...s,P:sum(s.p),C:sum(s.c)}));
+function bars(prev,cur,sel,h=220){
+ const W=540,L=52,B=24,T=8,mx=Math.max(...prev,...cur),st=Math.pow(10,Math.floor(Math.log10(mx||1))),step=[.2,.5,1,2,5].map(k=>k*st).find(k=>mx/k<=5)||st;
+ const top=Math.ceil(mx/step)*step||1,y=v=>T+(h-T-B)*(1-v/top),bw=(W-L)/M.length;let o='';
+ for(let v=0;v<=top+1e-9;v+=step)o+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v>=1e5?(v/1e5)+' lakh':v>=1||v===0?nf(v):v.toFixed(1)}</text>`;
+ M.forEach((m,i)=>{const x=L+i*bw,w=Math.min(24,bw*.34),dim=sel!=='all'&&sel!==m?.35:1;
+  [[prev[i],'before',x+bw/2-w-1],[cur[i],'now',x+bw/2+1]].forEach(([v,c,bx])=>{const t=y(v),H=h-B-t,r=Math.min(4,H);o+=`<path d="M${bx} ${h-B}V${t+r}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}V${h-B}z" fill="var(--${c})" opacity="${dim}"/>`});
+  o+=`<text x="${x+bw/2}" y="${h-6}" text-anchor="middle">${mon(m)}</text><rect class="hit" x="${x}" y="${T}" width="${bw}" height="${h-T}" data-m="${m}" data-tip="${mon(m)}: ${nf(cur[i])} in 2026, ${nf(prev[i])} in 2025 (${pc(cur[i],prev[i])})"/>`});
+ return `<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="Monthly bars, 2026 against 2025">${o}</svg>`}
+function diverge(list,lab,click){
+ const W=540,R=27,L=150,mxP=Math.max(0,...list.map(d=>d.v)),mxN=Math.max(0,...list.map(d=>-d.v)),pad=78,sp=W-L-pad-(mxN?pad:8),k=sp/((mxP+mxN)||1),z=L+(mxN?pad:8)+mxN*k;let o='';
+ list.forEach((d,i)=>{const y=i*R,w=Math.max(1,Math.abs(d.v)*k),pos=d.v>=0,r=Math.min(4,w);
+  const path=pos?`M${z} ${y+5}h${w-r}q${r} 0 ${r} ${r}v${17-2*r}q0 ${r} ${-r} ${r}h${r-w}z`:`M${z} ${y+5}h${r-w}q${-r} 0 ${-r} ${r}v${17-2*r}q0 ${r} ${r} ${r}h${w-r}z`;
+  if(d.on)o+=`<rect x="0" y="${y}" width="${W}" height="${R}" fill="var(--pick)"/>`;
+  o+=`<text class="v" x="4" y="${y+18}">${esc(d.n)}</text><path d="${path}" fill="var(--${d.neg?'down':pos?'up':'down'})"/><text class="v" x="${pos?z+w+6:z-w-6}" y="${y+18}" text-anchor="${pos?'start':'end'}">${sg(d.v)}</text><rect class="hit" x="0" y="${y}" width="${W}" height="${R}" ${click?`data-s="${esc(d.id)}"`:'style="cursor:default"'} data-tip="${esc(d.tip)}"/>`});
+ o+=`<line x1="${z}" x2="${z}" y1="0" y2="${list.length*R}" stroke="var(--soft)"/>`;
+ return `<svg viewBox="0 0 ${W} ${list.length*R+4}" role="img" aria-label="${lab}">${o}</svg>`}
+const tab=(h,b,c='')=>`<table class="${c}"><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+function draw(){
+ const N=D.national,n=k=>[sum(N[k].p),sum(N[k].c)],[gp,gc]=n('Total gross'),[np,nc]=n('Total net');
+ $('title').textContent=`Gross GST ${gc>=gp?'grew':'fell'} ${pc(gc,gp).replace(/[+−]/,'')} in ${period()}, and net revenue ${nc>=np?'grew':'fell'} ${pc(nc,np).replace(/[+−]/,'')}`;
+ $('kpis').innerHTML=[['Total gross','Gross GST'],['Gross domestic','Domestic'],['Gross import','Imports'],['Total refunds','Refunds'],['Total net','Net GST']].map(([k,l])=>{const[p,c]=n(k);return`<div class="card kpi"><span class="soft">${l}</span><b>${nf(c)}</b><span>${pc(c,p)}</span> <span class="soft">from ${nf(p)}</span></div>`}).join('');
+ $('trend').innerHTML=bars(N['Total gross'].p,N['Total gross'].c,S.m);
+ const imp=n('Gross import');$('driveT').textContent=`Imports made up ${Math.round(100*(imp[1]-imp[0])/(gc-gp))}% of the rise in gross GST`;
+ $('drive').innerHTML=diverge([['CGST','CGST'],['SGST','SGST'],['IGST domestic','IGST, domestic'],['Gross import','IGST, imports'],['Total refunds','Refunds'],['Total net','Net GST']].map(([k,l])=>{const[p,c]=n(k),f=k==='Total refunds'?-1:1;return{n:l,v:f*(c-p),tip:`${l}: ${nf(c)} against ${nf(p)} (${pc(c,p)})`}}),'Change by component');
+ const R=rows(),tot=R.reduce((a,s)=>[a[0]+s.P,a[1]+s.C],[0,0]),by=[...R].sort((a,b)=>(b.C-b.P)-(a.C-a.P)),show=by.length>20?[...by.slice(0,13),...by.slice(-7)]:by;
+ $('rankT').textContent=by.length>20?'Biggest gains and falls by state':`Change by state, ${S.r}`;
+ $('rank').innerHTML=diverge(show.map(s=>({n:short(s.name),id:s.name,v:s.C-s.P,on:s.name===S.s,tip:`${s.name}: ${nf(s.C)} against ${nf(s.P)} (${pc(s.C,s.P)})`})),'Change by state',1);
+ const all=D.states.map(s=>({s,C:sum(s.c)})).sort((a,b)=>b.C-a.C),s=D.states.find(x=>x.name===S.s),P=sum(s.p),C=sum(s.c),nat=all.reduce((t,x)=>t+x.C,0);
+ $('stT').textContent=s.name;$('stS').textContent=`${s.type}, ${s.region} region, GST code ${s.code}. ${period()}.`;
+ $('stF').innerHTML=[[nf(C),`${pc(C,P)} on last year`],[(100*C/nat).toFixed(1)+'%','share of domestic GST'],[`${all.findIndex(x=>x.s===s)+1} of 38`,'rank by collection']].map(([a,b])=>`<div><b>${a}</b><span class="soft">${b}</span></div>`).join('');
+ $('stC').innerHTML=bars(s.p,s.c,S.m,200);
+ $('stTab').innerHTML=tab(['Month','2025','2026','Change','Growth'],M.map((m,i)=>[mon(m),nf(s.p[i]),nf(s.c[i]),sg(s.c[i]-s.p[i]),pc(s.c[i],s.p[i])]));
+ const h=[...D.states].filter(x=>S.r==='all'||x.region===S.r).sort((a,b)=>b.c.reduce((x,y)=>x+y)-a.c.reduce((x,y)=>x+y)).slice(0,20);
+ $('heat').innerHTML=`<table class="heat"><thead><tr><th scope="col">State</th>${M.map(m=>`<th scope="col">${mon(m)}</th>`).join('')}<th scope="col">7 months</th></tr></thead><tbody>${h.map(x=>{const a=x.p.reduce((t,v)=>t+v),b=x.c.reduce((t,v)=>t+v);const cell=(c,p,t)=>{const g=100*(c/p-1),k=Math.min(60,Math.abs(g)*1.5);return`<td style="background:color-mix(in srgb,var(--${g>=0?'up':'down'}) ${k}%,var(--mid))" data-tip="${esc(x.name)}, ${t}: ${nf(c)} against ${nf(p)}">${pc(c,p)}</td>`};return`<tr><td><button class="name" data-s="${esc(x.name)}">${esc(short(x.name))}</button></td>${M.map((m,i)=>cell(x.c[i],x.p[i],mon(m))).join('')}${cell(b,a,'7 months')}</tr>`}).join('')}</tbody></table>`;
+ const rv=D.review.filter(r=>(S.m==='all'||r.month===S.m)&&(S.r==='all'||D.states.find(x=>x.name===r.state).region===S.r));
+ $('review').innerHTML=rv.length?tab(['State','Month','2025','2026','Change','Growth'],rv.map(r=>[`<button class="name" data-s="${esc(r.state)}">${esc(short(r.state))}</button>`,mon(r.month),nf(r.prev),nf(r.cur),sg(r.change),pc(r.cur,r.prev)])):'<p>No swings of this size in this view.</p>';
+ $('month').value=S.m;$('region').value=S.r;$('state').value=S.s;
+}
+$('month').innerHTML='<option value="all">May to November</option>'+M.map(m=>`<option value="${m}">${mon(m)} 2026</option>`).join('');
+$('region').innerHTML='<option value="all">All regions</option>'+[...new Set(D.states.map(s=>s.region))].sort().map(r=>`<option>${r}</option>`).join('');
+$('state').innerHTML=[...D.states].sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+$('month').onchange=e=>{S.m=e.target.value;draw()};
+$('region').onchange=e=>{S.r=e.target.value;const f=rows().sort((a,b)=>b.C-a.C);if(!f.some(s=>s.name===S.s))S.s=f[0].name;draw()};
+$('state').onchange=e=>{S.s=e.target.value;if(S.r!=='all'&&D.states.find(s=>s.name===S.s).region!==S.r)S.r='all';draw()};
+$('reset').onclick=()=>{Object.assign(S,{m:'all',r:'all',s:'Maharashtra'});draw()};
+$('theme').onclick=()=>{const d=document.documentElement,now=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.dataset.theme=now==='dark'?'light':'dark'};
+$('csv').onclick=()=>{const q=v=>/[",]/.test(v)?`"${v}"`:v,t=['state,region,2025_crore,2026_crore,change_crore,growth_pct',...rows().sort((a,b)=>b.C-a.C).map(s=>[q(s.name),s.region,s.P,s.C,s.C-s.P,(100*(s.C/s.P-1)).toFixed(1)].join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=`gst_${S.m}_${S.r.replace(' ','_')}.csv`;a.click()};
+document.addEventListener('click',e=>{const m=e.target.closest('#trend [data-m]'),s=e.target.closest('[data-s]');if(m){S.m=S.m===m.dataset.m?'all':m.dataset.m;draw()}else if(s){S.s=s.dataset.s;draw()}});
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]'),b=$('tip');if(!t){b.style.opacity=0;return}b.textContent=t.dataset.tip;b.style.opacity=1;b.style.left=Math.min(e.clientX+14,innerWidth-b.offsetWidth-8)+'px';b.style.top=Math.min(e.clientY+14,innerHeight-b.offsetHeight-8)+'px'});
+const ok=D.checks.filter(c=>c.result==='PASS').length;$('chkT').textContent=`Data checks: ${ok} of ${D.checks.length} passed`;
+$('checks').innerHTML=tab(['Month','Check','Result','Detail'],D.checks.map(c=>[mon(c.month),c.check,c.result,c.detail]),'left');
+$('src').innerHTML='<ul>'+D.sources.map(s=>`<li>${mon(s.month)} 2026: <a href="${esc(s.url)}">${esc(new URL(s.url).hostname)}</a>, read on ${s.read_on}</li>`).join('')+'</ul>';
+draw();
+</script>
+</body>
+</html>

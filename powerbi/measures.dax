@@ -1,0 +1,46 @@
+// Filter every report page to fiscal_year = "FY 2026-27". Last year comes from the measures.
+
+GST Crore = SUM ( fact_state_gst[gst_crore] )
+
+GST Last Year = CALCULATE ( [GST Crore], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+GST Change = IF ( NOT ISBLANK ( [GST Crore] ), [GST Crore] - [GST Last Year] )
+
+GST Growth % = DIVIDE ( [GST Change], [GST Last Year] )
+
+State Share % = DIVIDE ( [GST Crore], CALCULATE ( [GST Crore], REMOVEFILTERS ( dim_state ) ) )
+
+State Rank =
+IF (
+    HASONEVALUE ( dim_state[state] ),
+    RANKX ( ALL ( dim_state ), [GST Crore], , DESC )
+)
+
+Share of Growth % = DIVIDE ( [GST Change], CALCULATE ( [GST Change], REMOVEFILTERS ( dim_state ) ) )
+
+Total Gross = CALCULATE ( SUM ( fact_national_gst[amount_crore] ), fact_national_gst[metric] = "Total gross" )
+
+Gross Domestic = CALCULATE ( SUM ( fact_national_gst[amount_crore] ), fact_national_gst[metric] = "Gross domestic" )
+
+Gross Import = CALCULATE ( SUM ( fact_national_gst[amount_crore] ), fact_national_gst[metric] = "Gross import" )
+
+Total Refunds = CALCULATE ( SUM ( fact_national_gst[amount_crore] ), fact_national_gst[metric] = "Total refunds" )
+
+Total Net = CALCULATE ( SUM ( fact_national_gst[amount_crore] ), fact_national_gst[metric] = "Total net" )
+
+Total Net Last Year = CALCULATE ( [Total Net], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Net Growth % = DIVIDE ( [Total Net] - [Total Net Last Year], [Total Net Last Year] )
+
+Refund Rate % = DIVIDE ( [Total Refunds], [Total Gross] )
+
+Checks Failed = COUNTROWS ( FILTER ( data_checks, data_checks[result] = "FAIL" ) ) + 0
+
+// Use in a table by state and month_year
+Needs Review =
+IF (
+    SELECTEDVALUE ( dim_state[type] ) <> "Other"
+        && [GST Last Year] >= 200
+        && ABS ( [GST Growth %] ) >= 0.3,
+    "Review"
+)
