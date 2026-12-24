@@ -1,5 +1,7 @@
 # India GST Revenue Dashboard
 
+**Live dashboard:** https://alpha-analyst.github.io/gst-revenue-dashboard/
+
 State-wise GST collections for May to November 2026 against the same months of 2025, taken from the monthly GSTN reports. A Python step checks the figures, builds a star schema and feeds a web dashboard. The Power Query and DAX to build the same report in Power BI are included.
 
 ## What the data shows
